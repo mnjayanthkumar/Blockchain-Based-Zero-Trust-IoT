@@ -1,0 +1,58 @@
+
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/bztiotdb
+    username: postgres
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  application:
+    name: bztiot
+
+mqtt:
+  broker:
+    url: tcp://test.mosquitto.org:1883
+  client:
+    id: springboot-subscriber
+  topic: bztiot/+/temperature
+
+# Zero Trust Engine Configuration
+trust:
+  weight:
+    identity: 0.35
+    behavioral: 0.30
+    historical: 0.15
+    security-state: 0.20
+
+  threshold:
+    allow: 80
+    restrict: 60
+    quarantine: 40
+
+  behavior:
+    max-messages-per-minute: 5
+    violation-window-minutes: 60
+    max-violations-in-window: 5
+    challenge-ttl-seconds: 60
+
+  sensor:
+    temperature:
+      min: 0
+      max: 50
+    humidity:
+      min: 0
+      max: 100
+    light:
+      min: 0
+      max: 4095
+    anomaly-penalty: 20
+
+# Debug logging for MQTT connection errors
+logging:
+  level:
+    org.eclipse.paho: DEBUG
+    org.springframework.integration.mqtt: DEBUG
